@@ -978,25 +978,54 @@ function printReceipt(orderData) {
     const invoiceNumber = `SI-${now.getFullYear()}${(now.getMonth()+1).toString().padStart(2,'0')}${now.getDate().toString().padStart(2,'0')}-${Math.floor(Math.random()*10000).toString().padStart(4,'0')}`;
     const transactionNumber = `TRX-${now.getTime().toString().slice(-8)}`;
     
-    let paymentMethodDisplay = "CASH";
-    let apprCode = "";
+    // Use actual order data instead of fixed values
+    const totalQuantity = orderData.items.reduce((sum, item) => sum + item.quantity, 0);
+    const subtotal = orderData.subtotal;
+    const totalDue = orderData.total;
     
-    // Calculate totals - Using fixed values from your request
-    const totalQuantity = 16; // Fixed: 16 Item(s)
-    const subtotal = 686.00; // Fixed: Subtotal PHP 686.00
-    const totalDue = 531.70; // Fixed: TOTAL DUE PHP 531.70
+    // Generate items HTML from actual order items
+    let itemsHTML = '';
+    orderData.items.forEach(item => {
+      const itemTotal = item.price * item.quantity;
+      itemsHTML += `
+        <div class="item-row">
+          <div class="item-left">
+            <span class="item-name">${item.quantity}x ${item.name}</span>
+          </div>
+          <div class="item-right">
+            <span class="item-price">${itemTotal.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    });
     
-    // Fixed: Show ONLY the total due and cash amount
-    let itemsHTML = `
-      <div class="item-row">
-        <div class="item-left">
-          <span class="item-name">TOTAL DUE</span>
-        </div>
-        <div class="item-right">
-          <span class="item-price">${totalDue.toFixed(2)}</span>
-        </div>
+    // Add subtotal and total rows
+    itemsHTML += `
+      <div class="divider">---</div>
+      
+      <div class="subtotal-row">
+        <span>SUB-TOTAL</span>
+        <span>PHP ${subtotal.toFixed(2)}</span>
+      </div>
+      
+      <div class="subtotal-row">
+        <span>VAT (12%)</span>
+        <span>PHP ${orderData.vatAmount.toFixed(2)}</span>
+      </div>
+      
+      <div class="divider">---</div>
+      
+      <div class="total-due-row">
+        <span>TOTAL DUE</span>
+        <span>PHP ${totalDue.toFixed(2)}</span>
       </div>
     `;
+    
+    // Calculate VAT breakdown from actual data
+    const vatableSales = orderData.vatableAmount || (subtotal - orderData.vatAmount);
+    const vatAmount = orderData.vatAmount;
+    const zeroRatedSales = 0.00; // Adjust if you have zero-rated items
+    const vatExemptSales = 0.00; // Adjust if you have VAT-exempt items
     
     const receiptContent = `
       <!DOCTYPE html>
@@ -1262,41 +1291,42 @@ function printReceipt(orderData) {
           </div>
           
           <div class="order-type">
-            ${orderData.type || 'DINE-IN'}
+            ${orderData.type || 'DINE-IN'} ${orderData.tableNumber ? `(Table: ${orderData.tableNumber})` : ''}
           </div>
           
-          <!-- ITEMS LIST - Only shows TOTAL DUE -->
+          <!-- ITEMS LIST - Show all order items -->
           <div class="items-list">
             ${itemsHTML}
           </div>
           
-          <!-- TOTAL DUE ROW -->
-          <div class="total-due-row">
-            <span>TOTAL DUE</span>
-            <span>PHP ${totalDue.toFixed(2)}</span>
+          <!-- PAYMENT METHOD -->
+          <div class="payment-method">
+            ${orderData.paymentMethod.toUpperCase()} ${orderData.amountPaid.toFixed(2)}
           </div>
           
-          <!-- CASH PAYMENT ROW -->
-          <div class="payment-method">
-            CASH ${totalDue.toFixed(2)}
-          </div>
+          ${orderData.change > 0 ? `
+            <div class="subtotal-row">
+              <span>CHANGE</span>
+              <span>PHP ${orderData.change.toFixed(2)}</span>
+            </div>
+          ` : ''}
           
           <div class="vat-breakdown">
             <div class="vat-row">
               <span>VATable Sales</span>
-              <span>${(totalDue / 1.12).toFixed(2)}</span>
+              <span>${vatableSales.toFixed(2)}</span>
             </div>
             <div class="vat-row">
               <span>VAT Amount</span>
-              <span>${(totalDue - (totalDue / 1.12)).toFixed(2)}</span>
+              <span>${vatAmount.toFixed(2)}</span>
             </div>
             <div class="vat-row">
               <span>Zero-Rated Sales</span>
-              <span>0.00</span>
+              <span>${zeroRatedSales.toFixed(2)}</span>
             </div>
             <div class="vat-row">
               <span>VAT-Exempt Sales</span>
-              <span>0.00</span>
+              <span>${vatExemptSales.toFixed(2)}</span>
             </div>
           </div>
           
@@ -1326,7 +1356,6 @@ function printReceipt(orderData) {
       </html>
     `;
     
-    // ... rest of the print function remains the same
     try {
       const iframe = document.createElement('iframe');
       iframe.style.position = 'fixed';
@@ -1363,7 +1392,7 @@ function printReceipt(orderData) {
       console.log('Print failed:', error);
       resolve();
     }
-  }); 
+  });
 }
 
 function calculateChangeBreakdown(change) {
