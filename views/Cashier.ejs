@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashier Dashboard Account</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        
+        h1 {
+            color: #4CAF50;
+        }
+        
+        .logout-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #ff2f43;
+        }
+        
+        .account-info {
+            margin-bottom: 30px;
+        }
+        
+        .info-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            width: 150px;
+            color: #555;
+        }
+        
+        .info-value {
+            flex: 1;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .change-password {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .change-password:hover {
+            background: #0b7dda;
+        }
+        
+        .view-sales {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .view-sales:hover {
+            background: #e68a00;
+        }
+        
+        .edit-profile {
+            background: #9C27B0;
+            color: white;
+        }
+        
+        .edit-profile:hover {
+            background: #7b1fa2;
+        }
+        
+        .login-history {
+            background: #607D8B;
+            color: white;
+        }
+        
+        .login-history:hover {
+            background: #546e7a;
+        }
+        
+        @media (max-width: 600px) {
+            .info-row {
+                flex-direction: column;
+            }
+            
+            .info-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cashier Account</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+        
+        <div class="account-info">
+            <div class="info-card">
+                <h2 style="margin-bottom: 20px; color: #4CAF50;">Account Information</h2>
+                
+                <div class="info-row">
+                    <div class="info-label">Cashier ID:</div>
+                    <div class="info-value">CASHIER001</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">Full Name:</div>
+                    <div class="info-value">Juan Dela Cruz</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">Email:</div>
+                    <div class="info-value">juan.delacruz@example.com</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">Phone:</div>
+                    <div class="info-value">+63 912 345 6789</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">Position:</div>
+                    <div class="info-value">Senior Cashier</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">Status:</div>
+                    <div class="info-value">
+                        <span class="status-badge status-active">● ACTIVE</span>
+                    </div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">Last Login:</div>
+                    <div class="info-value">Today, 8:30 AM</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">Account Created:</div>
+                    <div class="info-value">January 15, 2024</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Today's Sales</div>
+                <div class="stat-number">₱15,432</div>
+                <div class="stat-label">8 transactions</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Weekly Sales</div>
+                <div class="stat-number">₱89,567</div>
+                <div class="stat-label">45 transactions</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Monthly Sales</div>
+                <div class="stat-number">₱345,210</div>
+                <div class="stat-label">210 transactions</div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <button class="action-btn change-password" onclick="changePassword()">Change Password</button>
+            <button class="action-btn view-sales" onclick="viewSales()">View Sales Report</button>
+            <button class="action-btn edit-profile" onclick="editProfile()">Edit Profile</button>
+            <button class="action-btn login-history" onclick="viewLoginHistory()">Login History</button>
+        </div>
+    </div>
+
+    <script>
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                alert('Logging out...');
+                // Add logout logic here
+                window.location.href = 'login.html';
+            }
+        }
+        
+        function changePassword() {
+            const newPassword = prompt('Enter new password:');
+            if (newPassword && newPassword.length >= 6) {
+                alert('Password changed successfully!');
+            } else if (newPassword) {
+                alert('Password must be at least 6 characters long!');
+            }
+        }
+        
+        function viewSales() {
+            alert('Sales report will be shown here.');
+        }
+        
+        function editProfile() {
+            alert('Edit profile feature coming soon!');
+        }
+        
+        function viewLoginHistory() {
+            const history = [
+                'Today - 8:30 AM',
+                'Yesterday - 9:15 AM',
+                'Jan 14 - 8:45 AM',
+                'Jan 13 - 9:00 AM',
+                'Jan 12 - 8:30 AM'
+            ];
+            
+            alert('Last 5 logins:\n\n' + history.join('\n'));
+        }
+        
+        // Auto-update time every minute
+        setInterval(updateTime, 60000);
+        
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-PH', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            document.querySelector('.info-row:last-child .info-value').textContent = 
+                `Today, ${timeString}`;
+        }
+    </script>
+</body>
+</html>

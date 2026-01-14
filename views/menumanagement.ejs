@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/menu.css">
+<title>Menu Management</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fffaf0; /* Warm white background */
+  color: #000; /* Default text color black */
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #00695c; /* Dark mint green */
+  color: white;
+  padding: 20px;
+  position: fixed;
+  height: 100%;
+  border-right: 1px solid black;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  color: white;
+}
+
+.dashboard-menu {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.dashboard-menu li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 12px 15px;
+  border-radius: 5px;
+  margin: 5px 0;
+  transition: background 0.3s;
+  border: 1px solid black;
+}
+
+.dashboard-menu li a:hover {
+  background: #00897b; /* Slightly lighter mint on hover */
+}
+
+.dashboard-menu li a.active {
+  background: #4caf50;
+}
+
+.sidebar-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  font-size: 12px;
+  color: #333;
+  text-align: center;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  padding: 30px;
+}
+
+h1 {
+  color: #004d40;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Cards */
+.card {
+  background: #fffaf0; /* Warm white */
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+  border: 1px solid black;
+}
+
+.card h2 {
+  color: #004d40;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #004d40;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid black;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border 0.3s;
+  background: #fffaf0;
+  color: #000;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #00695c;
+  outline: none;
+}
+
+button {
+  background: #00695c; /* Dark mint green */
+  color: white;
+  border: 1px solid black;
+  padding: 12px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button:hover {
+  background: #00897b;
+}
+
+/* Table */
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  border: 1px solid black;
+}
+
+table th {
+  background: #e0f2f1; /* Light mint for header */
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #004d40;
+  border-bottom: 1px solid black;
+}
+
+table td {
+  padding: 15px;
+  border-bottom: 1px solid black;
+}
+
+table tr:hover {
+  background: #f1f8f7;
+}
+
+/* Loading */
+.loading-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,250,240,0.9);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #00695c;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+/* Toast */
+#toastContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+}
+
+.toast {
+  padding: 15px 25px;
+  border-radius: 8px;
+  color: white;
+  margin-bottom: 10px;
+  animation: slideIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid black;
+}
+
+.toast.success {
+  background: #28a745;
+}
+
+.toast.error {
+  background: #dc3545;
+}
+
+.toast.info {
+  background: #17a2b8;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fffaf0;
+  padding: 30px;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid black;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* Badges */
+.category-badge {
+  background: #b2dfdb;
+  color: #004d40;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid black;
+}
+
+.stock-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 60px;
+  text-align: center;
+  border: 1px solid black;
+}
+
+.stock-good { background: #d4edda; color: #155724; }
+.stock-low { background: #fff3cd; color: #856404; }
+.stock-out { background: #f8d7da; color: #721c24; }
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 6px 12px;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-edit {
+  background: #ffc107;
+  color: #000;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-restock {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-action:hover {
+  opacity: 0.9;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+</style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brandname">
+        <div class="logo">
+          <img src="/logo.png" alt="Logo" class="logo-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjNENBRjUwIi8+PHBhdGggZD0iTTEwIDE1TDIwIDI1TDMwIDE1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4='">
+        </div>
+        <h2>Gray Countryside Cafe Est. 2018</h2>
+      </div>
+      <div class="logout-container">
+        <button onclick="handleLogout()">Logout</button>
+      </div>
+    </nav>
+  
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+  
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Dashboard</h2>
+      <ul class="dashboard-menu">
+        <li><a href="/admindashboard/dashboard">Dashboard</a></li>
+        <li><a href="/admindashboard/inventory">Inventory</a></li>
+        <li><a href="/admindashboard/salesandreports">Sales Reports</a></li>
+        <li><a href="/admindashboard/orderhistory">Order History</a></li>
+        <li><a href="/admindashboard/addstaff">Add Staff</a></li>
+        <li><a href="/admindashboard/menumanagement" class="active">Menu Management</a></li>
+        <li><a href="/admindashboard/settings">Settings</a></li>
+      </ul>
+      <footer class="sidebar-footer">
+        &copy; 2026 For School Purposes Only. All rights reserved.
+      </footer>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h1><i class="fas fa-utensils"></i> Menu Management</h1>
+
+      <!-- Add Menu Form -->
+      <div class="card">
+        <h2><i class="fas fa-plus-circle"></i> Add New Menu Item</h2>
+        <form id="addMenuItemForm" onsubmit="addMenuItem(event)">
+          <div class="form-group">
+            <label>Item Name</label>
+            <input type="text" id="itemName" name="name" required placeholder="Enter item name">
+          </div>
+          
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="itemDescription" name="description" rows="3" placeholder="Enter item description"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Price (₱)</label>
+            <input type="number" id="itemPrice" name="price" step="0.01" min="0" required placeholder="0.00">
+          </div>
+          
+          <div class="form-group">
+            <label>Category</label>
+            <select id="itemCategory" name="category" required>
+              <option value="">Select Category</option>
+              <option value="Rice Meals">Rice Meals</option>
+              <option value="Sizzling">Sizzling</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Desserts">Desserts</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Initial Stock</label>
+            <input type="number" id="itemStock" name="stock" min="0" value="0" placeholder="0">
+          </div>
+          
+          <button type="submit">
+            <i class="fas fa-plus"></i> Add Menu Item
+          </button>
+        </form>
+      </div>
+
+      <!-- Menu Items List -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2><i class="fas fa-list"></i> Menu Items</h2>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" id="searchMenu" placeholder="Search items..." onkeyup="searchItems()" 
+                   style="padding: 10px; width: 200px; border: 2px solid #ddd; border-radius: 6px;">
+            <select id="categoryFilter" onchange="filterItems()" 
+                    style="padding: 10px; border: 2px solid #ddd; border-radius: 6px;">
+              <option value="">All Categories</option>
+              <option value="Rice Meals">Rice Meals</option>
+              <option value="Sizzling">Sizzling</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Desserts">Desserts</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table id="menuTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="menuItemsBody">
+              <!-- Items will load here -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div id="noItems" style="text-align: center; padding: 40px; display: none;">
+          <i class="fas fa-utensils" style="font-size: 50px; color: #ddd; margin-bottom: 20px;"></i>
+          <p style="color: #666;">No menu items found. Add your first item!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h2><i class="fas fa-edit"></i> Edit Menu Item</h2>
+      <form id="editMenuItemForm" onsubmit="updateMenuItem(event)">
+        <input type="hidden" id="editItemId">
+        
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="editItemName" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="editItemDescription" rows="3"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Price (₱)</label>
+          <input type="number" id="editItemPrice" step="0.01" min="0" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Category</label>
+          <select id="editItemCategory" required>
+            <option value="Rice Meals">Rice Meals</option>
+            <option value="Sizzling">Sizzling</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Desserts">Desserts</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="editItemStock" min="0" required>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" onclick="closeEditModal()" style="background: #6c757d;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="submit" style="background: #4CAF50;">
+            <i class="fas fa-save"></i> Update Item
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/script/admin.js">
+  </script>
+</body>
+</html>

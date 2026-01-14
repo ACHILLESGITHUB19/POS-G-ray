@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/settings.css">
+<title>Admin Dashboard</title>
+<style>
+</style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brandname">
+        <div class="logo">
+          <img src="/logo.png" alt="Logo" class="logo-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjNENBRjUwIi8+PHBhdGggZD0iTTEwIDE1TDIwIDI1TDMwIDE1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4='">
+        </div>
+        <h2>Gray Countryside Cafe Est. 2018</h2>
+      </div>
+      <div class="logout-container">
+        <button onclick="handleLogout()">Logout</button>
+      </div>
+    </nav>
+
+
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="search-section">
+        <input type="text" class="search" id="menuSearch" placeholder="Search menu items..." onkeyup="debounceSearch(this.value)">
+      </div>
+      
+      <h2>Dashboard</h2>
+      <ul class="dashboard-menu">
+         <li><a href="/admindashboard/dashboard" onclick="showSection('dashboard')" class="active"></i> Dashboard</a></li>
+        <li><a href="/admindashboard/Inventory"><i class="fas fa-box"></i> Inventory</a></li>
+        <li><a href="/admindashboard/salesandreports"><i class="fas fa-chart-bar"></i> Sales Reports</a></li>
+        <li><a href="/admindashboard/orderhistory"><i class="fas fa-history"></i> Order History</a></li>
+        <li><a href="/admindashboard/addstaff"><i class="fas fa-users"></i>Add staff</a></li>
+        <li><a href=""><i class="fas fa-utensils"></i> Menu Management</a></li>
+        <li><a href="/admindashboard/menumanagement"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+      <footer class="sidebar-footer">
+        &copy; 2026 For School Purposes Only. All rights reserved.
+      </footer>
+    </div>
+
+    <!-- Main Content -->
+      <div id="settingsSection" class="section-content settings-section">
+        <h3><i class="fas fa-store"></i> Business Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="businessName">Business Name</label>
+            <input type="text" id="businessName" placeholder="Enter business name">
+          </div>
+          <div class="form-group">
+            <label for="businessAddress">Business Address</label>
+            <input type="text" id="businessAddress" placeholder="Enter business address">
+          </div>
+          <div class="form-group">
+            <label for="businessContact">Contact Number</label>
+            <input type="text" id="businessContact" placeholder="Enter contact number">
+          </div>
+          <div class="form-group">
+            <label for="businessHours">Business Hours</label>
+            <input type="text" id="businessHours" placeholder="e.g., 8:00 AM - 10:00 PM">
+          </div>
+          <div class="form-group">
+            <label for="taxRate">Tax Rate (%)</label>
+            <input type="number" id="taxRate" min="0" max="50" step="0.1" placeholder="e.g., 10">
+          </div>
+          <div class="form-group">
+            <label for="currency">Currency Symbol</label>
+            <input type="text" id="currency" placeholder="e.g., ₱" maxlength="3">
+          </div>
+          <div class="form-group">
+            <label for="autoLogout">Auto Logout (minutes)</label>
+            <input type="number" id="autoLogout" min="1" max="120" placeholder="e.g., 30">
+          </div>
+          <div class="form-group">
+            <label for="lowStockThreshold">Low Stock Threshold</label>
+            <input type="number" id="lowStockThreshold" min="1" placeholder="e.g., 5">
+          </div>
+          <div class="form-group">
+            <label for="criticalStockThreshold">Critical Stock Threshold</label>
+            <input type="number" id="criticalStockThreshold" min="0" placeholder="e.g., 2">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

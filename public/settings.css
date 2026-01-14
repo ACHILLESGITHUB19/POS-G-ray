@@ -1,0 +1,346 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #c8c6c2;
+  font-size: 14px;
+  color: #0d421d;
+  min-height: 100vh;
+}
+
+.navbar {
+  background: #c8c6c2;
+  padding: 0 15px;
+  height: 50px;
+  border-radius: 4px;
+  border: 1px solid #8a7b69;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px;
+  box-shadow: 0 2px 8px rgba(90, 74, 57, 0.1);
+  position: sticky;
+  top: 0;
+}
+
+.logo-img {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #8a7b69;
+}
+
+.brandname {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandname h2 {
+  font-size: 16px;
+  color: #0d421d;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .logout-container button {
+  padding: 6px 12px;
+  background-color: #2f6b5d;
+  color: #ffffff;
+  border: 1px solid #8a7b69;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s;
+}
+
+.navbar .logout-container button:hover {
+  background-color: #3a7f6b;
+}
+
+
+/* Dashboard Container */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: 1px solid black;
+  background-color: #fffaf0; /* Warm light background */
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 250px;
+  background: #3a4410; /* Dark mint green */
+  color: #e8f0ea;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid black;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+  color: #f0fff4;
+  margin: 20px 0;
+  font-size: 1.5rem;
+  border-bottom: 1px solid black;
+  padding-bottom: 10px;
+}
+
+.dashboard-menu {
+  list-style: none;
+  padding: 0;
+  flex-grow: 1;
+}
+
+.dashboard-menu li {
+  margin-bottom: 10px;
+}
+
+.dashboard-menu a {
+  color: #e8f0ea;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid black;
+  transition: all 0.3s;
+  font-weight: 500;
+  box-shadow: 1px 1px 5px rgba(0,0,0,0.05);
+}
+
+.dashboard-menu a:hover,
+.dashboard-menu a.active {
+  background: #3a7f6b; /* lighter mint hover */
+  color: #ffffff;
+}
+
+.dashboard-menu i {
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Search Section */
+.search-section {
+  margin-bottom: 20px;
+}
+
+.search {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid black;
+  background: #3a7f6b;
+  color: #e8f0ea;
+  font-size: 14px;
+}
+
+.search::placeholder {
+  color: #d1e6db;
+}
+
+.search:focus {
+  outline: 2px solid #2f6b5d;
+  background: #2f6b5d;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid black;
+  font-size: 0.8rem;
+  color: #d1e6db;
+  text-align: center;
+}
+
+/* Main Content Styles */
+.main-content {
+  flex-grow: 1;
+  padding: 40px;
+  background: #fffaf0;
+  border: 1px solid black;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Sections */
+.section-content {
+  display: none;
+}
+
+.section-content.active-section {
+  display: block;
+}
+
+/* Settings Form Styles */
+.settings-section h3 {
+  margin-bottom: 20px;
+  color: #2f6b5d; /* Dark mint header */
+  border-bottom: 1px solid black;
+  padding-bottom: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #2c2c2c;
+}
+
+.form-group input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid black;
+  transition: border 0.3s, box-shadow 0.3s;
+  background: #fffaf0;
+  color: #000;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #2f6b5d;
+  box-shadow: 0 0 5px #2f6b5d;
+  background: #eafaf1; /* Light mint focus background */
+}
+
+/* Buttons inside form */
+.form-group .submit-btn {
+  margin-top: 10px;
+  padding: 12px;
+  background: #2f6b5d; /* Dark mint button */
+  color: #ffffff;
+  border: 1px solid black;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.form-group .submit-btn:hover {
+  background: #3a7f6b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Table Styling */
+.table-container {
+  overflow-x: auto;
+  border: 1px solid black;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid black;
+}
+
+table th, table td {
+  padding: 12px;
+  border: 1px solid black;
+}
+
+table th {
+  background: #e0f2f1; /* Light mint header */
+  color: #004d40;
+}
+
+table tr:hover {
+  background: #f1f8f7;
+}
+
+/* Cards */
+.card {
+  background: #fffaf0;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid black;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.card h2 {
+  color: #2f6b5d;
+  margin-bottom: 20px;
+}
+
+/* Badges */
+.category-badge {
+  background: #b2dfdb;
+  color: #004d40;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid black;
+}
+
+.stock-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 60px;
+  text-align: center;
+  border: 1px solid black;
+}
+
+.stock-good { background: #d4edda; color: #155724; }
+.stock-low { background: #fff3cd; color: #856404; }
+.stock-out { background: #f8d7da; color: #721c24; }
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 6px 12px;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-edit {
+  background: #ffc107;
+  color: #000;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-restock {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-action:hover {
+  opacity: 0.9;
+}
